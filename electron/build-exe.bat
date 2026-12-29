@@ -4,8 +4,8 @@ echo   AnkaOS X - Tek Dosya Windows EXE Derleyici
 echo ============================================
 echo.
 echo [1/3] Bagimliliklar kontrol ediliyor...
-call npm install
-call npm install --save-dev electron electron-builder
+call npm install --legacy-peer-deps
+call npm install --save-dev --legacy-peer-deps electron electron-builder
 echo.
 echo [2/3] Arayuz derleniyor (Vite)...
 call npm run build

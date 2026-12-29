@@ -1,6 +1,10 @@
 {
   "appId": "com.ankaos.x",
   "productName": "AnkaOS X",
+  "copyright": "Copyright © 2026 AnkaGrup",
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
   "directories": {
     "output": "release"
   },
@@ -10,6 +14,7 @@
     "package.json"
   ],
   "win": {
+    "signAndEditExecutable": false,
     "target": [
       {
         "target": "portable",

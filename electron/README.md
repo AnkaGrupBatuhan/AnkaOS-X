@@ -4,7 +4,7 @@ Bu klasör, **AnkaOS X** arayüzünü **Chromium (Electron)** içine gömerek te
 
 ## Hızlı Derleme (Windows)
 
-1. Proje dosyalarını bilgisayarınıza alın ve Node.js 20+ kurulu olduğundan emin olun.
+1. Proje dosyalarını bilgisayarınıza alın ve Node.js 22+ kurulu olduğundan emin olun.
 2. `electron/build-exe.bat` dosyasına çift tıklayın **veya** terminalde şu komutu çalıştırın:
 
 ```bash
