@@ -1,0 +1,39 @@
+name: Build AnkaOS X Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Kaynak kodunu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Bağımlılıkları yükle
+        run: |
+          npm install
+          npm install --save-dev electron electron-builder
+
+      - name: AnkaOS X arayüzünü derle
+        run: npm run build
+
+      - name: Tek dosya portable .EXE oluştur
+        run: npx electron-builder --win portable --config electron/electron-builder.json
+
+      - name: .EXE çıktısını Artifact olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnkaOS-X-Portable-EXE
+          path: release/*.exe
+          retention-days: 30

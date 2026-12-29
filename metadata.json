@@ -1,0 +1,6 @@
+{
+  "name": "AnkaOS X",
+  "description": "Turuncu animasyonlu arayüzlü, sol görev çubuklu, AnkaCode Stüdyo, Anka Terminal, Anka Mağaza, Anka Paint, uzantılı ve indirme yöneticili Anka Tarayıcı, tam dosya gezgini ve Gemini 3.5 Flash Lite destekli AnkaAI içeren bütünleşik web işletim sistemi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

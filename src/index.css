@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-anka-50: #FFF5ED;
+  --color-anka-100: #FFE6D1;
+  --color-anka-400: #FF9A3C;
+  --color-anka-500: #FF6B1A;
+  --color-anka-600: #E55209;
+  --color-anka-700: #BC3C06;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #0B0A09;
+    color: #F5EFEA;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF6B1A;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth animated orange ember border & glow for active AnkaOS X surfaces */
+@keyframes anka-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes anka-ember-pulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes anka-dock-sheen {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.anka-active-frame {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #FF6B1A, #FFAD54, #D93B0E, #FF8429, #FF6B1A);
+  background-size: 300% 300%;
+  padding: 1.5px;
+  animation: anka-border-flow 6s ease infinite;
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(255, 107, 26, 0.16);
+}
+
+.anka-inactive-frame {
+  position: relative;
+  border-radius: 14px;
+  background: rgba(255, 214, 184, 0.11);
+  padding: 1px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+.anka-dock-edge {
+  position: relative;
+}
+
+.anka-dock-edge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 107, 26, 0.25) 0%,
+    rgba(255, 154, 60, 0.9) 35%,
+    rgba(229, 82, 9, 0.85) 65%,
+    rgba(255, 107, 26, 0.25) 100%
+  );
+  background-size: 100% 240%;
+  animation: anka-border-flow 5s ease infinite, anka-ember-pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.anka-orange-border-bar {
+  background: linear-gradient(90deg, #FF6B1A, #FFB15C, #E04710, #FF7A1A);
+  background-size: 260% 260%;
+  animation: anka-border-flow 5s ease infinite;
+}
+
+/* Custom subtle scrollbars */
+.anka-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.anka-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.anka-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 145, 77, 0.22);
+  border-radius: 9999px;
+}
+
+.anka-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 145, 77, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anka-active-frame,
+  .anka-dock-edge::after,
+  .anka-orange-border-bar {
+    animation: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

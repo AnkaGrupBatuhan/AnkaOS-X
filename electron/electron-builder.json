@@ -1,0 +1,24 @@
+{
+  "appId": "com.ankaos.x",
+  "productName": "AnkaOS X",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "AnkaOS-X-Portable.exe"
+  },
+  "portable": {
+    "artifactName": "AnkaOS-X-Portable.exe"
+  }
+}
